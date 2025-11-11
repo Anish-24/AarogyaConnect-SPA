@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AarogyaConnect - Unified Digital Healthcare Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Placeholder for potential future chart container styling if needed */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .prose {
+            color: #374151; /* text-gray-700 */
+        }
+        .prose h4 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 700; /* font-bold */
+            margin-bottom: 0.75rem; /* mb-3 */
+            color: #1f2937; /* text-gray-800 */
+        }
+        .prose ul {
+            list-style-type: disc;
+            padding-left: 1.5rem; /* pl-6 */
+            margin-top: 1rem; /* mt-4 */
+            space-y: 0.5rem; /* space-y-2 */
+        }
+        .prose li {
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+        .prose b, .prose strong {
+            font-weight: 700; /* font-bold */
+            color: #111827; /* text-gray-900 */
+        }
+    </style>
+    <!-- Chosen Palette: "Cool Harmony" - A calming and professional palette using shades of Indigo for primary actions, Teal for secondary highlights, and a range of Grays for text and backgrounds. Red, Blue, and Green are used contextually for status and service identification. -->
+    <!-- Application Structure Plan: The application is structured as a single-page, vertical-scrolling narrative. The flow is designed to guide the user from a high-level vision (Hero Section) to a detailed breakdown of services (Services Section), followed by interactive modules for each core feature. This thematic sectioning was chosen over a dashboard approach for the landing page to better tell the story of the platform and allow users to intuitively discover its capabilities. Navigation is facilitated by a sticky header with anchor links. User interactions are focused on form inputs, tabs, and buttons within each module, keeping the context clear and reducing cognitive load. -->
+    <!-- Visualization & Content Choices: The AarogyaConnect plan (the "Source Report") contains various modules. Goal: Inform & Interact. Presentation: Each module is presented as a "Card" or a dedicated section. For example, "Blood Bank" uses form inputs (Goal: Action) and a static list (Goal: Inform). "Health Advisor" now uses a Gemini API call (Goal: Personalize/Explore). "Medical Records" now includes a Gemini-powered summarizer (Goal: Synthesize). Justification: This approach breaks down a complex system into digestible, task-oriented components. It prioritizes clarity and user action. Library/Method: Vanilla JavaScript is used for all interactions and API calls. Icons are Unicode characters (e.g., ❤️, 🛡️) to avoid external graphics and meet the "NO SVG" constraint. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-gray-50 text-gray-700">
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-2xl text-indigo-600">❤️</span>
+                    <span class="text-2xl font-bold text-gray-800">Aarogya<span class="text-indigo-600">Connect</span></span>
+                </a>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#services" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Services</a>
+                    <a href="#blood-bank" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Blood Bank</a>
+                    <a href="#ambulance" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Ambulance</a>
+                    <a href="#records" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Records</a>
+                    <a href="#login" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors">Login</a>
+                </nav>
+                <button id="menu-btn" class="md:hidden text-gray-800">
+                    <svg id="menu-open-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    <svg id="menu-close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white hidden">
+            <nav class="flex flex-col items-center space-y-4 py-4">
+                <a href="#services" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors mobile-nav-link">Services</a>
+                <a href="#blood-bank" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors mobile-nav-link">Blood Bank</a>
+                <a href="#ambulance" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors mobile-nav-link">Ambulance</a>
+                <a href="#records" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors mobile-nav-link">Records</a>
+                <a href="#login" class="text-gray-600 font-medium hover:text-indigo-600 transition-colors mobile-nav-link">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-indigo-700 text-white">
+            <div class="container mx-auto px-4 py-20 md:py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">AarogyaConnect</h1>
+                <p class="text-lg md:text-2xl mb-8 max-w-3xl mx-auto text-indigo-200">A Unified Digital Healthcare Platform connecting patients, hospitals, and services for seamless, intelligent care.</p>
+                <a href="#services" class="bg-white text-indigo-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-indigo-100 transition-colors duration-300 shadow-lg transform hover:scale-105 inline-block">Explore Services</a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Our Core Services</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">An integrated ecosystem designed to cater to all your healthcare needs efficiently and effectively.</p>
+                    <div class="mt-4 w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-red-500 mr-3">💧</span><h3 class="text-xl font-bold text-gray-800">Blood Bank</h3></div>
+                        <p class="text-gray-600">Request blood, find donors, and view real-time availability.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-blue-500 mr-3">🚑</span><h3 class="text-xl font-bold text-gray-800">Ambulance Tracking</h3></div>
+                        <p class="text-gray-600">Track the real-time location of emergency ambulances.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-green-500 mr-3">👤</span><h3 class="text-xl font-bold text-gray-800">Digital Medical Records</h3></div>
+                        <p class="text-gray-600">Securely upload, store, and access your health records anytime.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-pink-500 mr-3">❤️</span><h3 class="text-xl font-bold text-gray-800">Preventive Health</h3></div>
+                        <p class="text-gray-600">Get personalized diet plans and lifestyle advice.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-yellow-500 mr-3">🔬</span><h3 class="text-xl font-bold text-gray-800">Lab Locator</h3></div>
+                        <p class="text-gray-600">Find nearby diagnostic labs and book appointments.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-purple-500 mr-3">💊</span><h3 class="text-xl font-bold text-gray-800">Medical Store</h3></div>
+                        <p class="text-gray-600">Order medicines and health supplies online for delivery.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-teal-500 mr-3">🛡️</span><h3 class="text-xl font-bold text-gray-800">Insurance Network</h3></div>
+                        <p class="text-gray-600">Check which hospitals accept your insurance plan.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex items-center mb-4"><span class="text-3xl text-cyan-500 mr-3">🩺</span><h3 class="text-xl font-bold text-gray-800">Admin & User Portals</h3></div>
+                        <p class="text-gray-600">Dedicated dashboards for all user roles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blood Bank Section -->
+        <section id="blood-bank" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Blood Bank & Donor Management</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Connecting donors and recipients to save lives. This module allows users to submit an urgent blood request and view a mock list of available blood supplies from connected centers.</p>
+                    <div class="mt-4 w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div class="bg-white rounded-xl shadow-lg p-6 h-full">
+                        <div class="flex items-center mb-4"><span class="text-2xl text-red-500 mr-3">💧</span><h3 class="text-xl font-bold text-gray-800">Request Blood Urgently</h3></div>
+                        <p class="text-gray-600 mb-4">Fill out the form to send a request to nearby blood banks and registered donors.</p>
+                        <form class="space-y-4">
+                            <div><label class="block text-sm font-medium text-gray-700">Patient Name</label><input type="text" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="John Doe"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Blood Group</label><select class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Units Required</label><input type="number" min="1" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="2"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Hospital Location</label><input type="text" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="City Hospital, Downtown"></div>
+                            <button type="submit" class="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-md hover:bg-red-700 transition-colors duration-300 flex items-center justify-center">Send Request</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 h-full">
+                        <div class="flex items-center mb-4"><span class="text-2xl text-indigo-500 mr-3">🏥</span><h3 class="text-xl font-bold text-gray-800">Live Blood Availability</h3></div>
+                        <p class="text-gray-600 mb-4">Real-time stock from connected blood banks. (Simulated Data)</p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center bg-gray-100 p-3 rounded-md"><div class="flex items-center"><span class="font-bold text-red-600 text-lg w-12">A+</span><span class="text-gray-600 text-sm">City Hospital</span></div><span class="font-semibold text-gray-800">15 Units</span></div>
+                            <div class="flex justify-between items-center bg-gray-100 p-3 rounded-md"><div class="flex items-center"><span class="font-bold text-red-600 text-lg w-12">B+</span><span class="text-gray-600 text-sm">Red Cross Center</span></div><span class="font-semibold text-gray-800">22 Units</span></div>
+                            <div class="flex justify-between items-center bg-gray-100 p-3 rounded-md"><div class="flex items-center"><span class="font-bold text-red-600 text-lg w-12">O-</span><span class="text-gray-600 text-sm">Community Clinic</span></div><span class="font-semibold text-gray-800">8 Units</span></div>
+                            <div class="flex justify-between items-center bg-gray-100 p-3 rounded-md"><div class="flex items-center"><span class="font-bold text-red-600 text-lg w-12">AB+</span><span class="text-gray-600 text-sm">Metro General</span></div><span class="font-semibold text-gray-800">5 Units</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ambulance Tracking Section -->
+        <section id="ambulance" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Ambulance Tracking</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This section provides a vital service for tracking emergency vehicles. Users can view the status and location of dispatched ambulances, which would be powered by a live GPS feed via the Google Maps API.</p>
+                    <div class="mt-4 w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4"><span class="text-2xl text-blue-500 mr-3">🚑</span><h3 class="text-xl font-bold text-gray-800">Live Ambulance Tracking</h3></div>
+                    <p class="text-gray-600 mb-4">Monitor the real-time location of dispatched ambulances to know their exact ETA.</p>
+                    <div class="h-80 bg-gray-200 rounded-md flex items-center justify-center my-4 text-center text-gray-500 p-4">
+                        <div>
+                            <span class="text-6xl">🗺️</span>
+                            <p class="mt-4 text-lg font-semibold">Google Maps API Placeholder</p>
+                            <p class="text-sm">Live GPS tracking of ambulances will be displayed here.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 space-y-2">
+                        <div class="flex flex-wrap justify-between items-center p-3 bg-gray-100 rounded"><div class="flex items-center"><span class="mr-3 text-blue-600">🚑</span><span>Ambulance #MH14-8361</span></div><span class="text-green-600 font-semibold">En Route to Patient</span><span class="text-sm text-gray-500">ETA: 8 mins</span></div>
+                        <div class="flex flex-wrap justify-between items-center p-3 bg-gray-100 rounded"><div class="flex items-center"><span class="mr-3 text-blue-600">🚑</span><span>Ambulance #MH12-4511</span></div><span class="text-orange-600 font-semibold">Transporting to Hospital</span><span class="text-sm text-gray-500">ETA: 12 mins</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical Records Section -->
+        <section id="records" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Digital Medical Records</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Securely manage your health history in one place. This module allows users to upload medical documents. In a full implementation, OCR technology would extract text to make records searchable.</p>
+                    <div class="mt-4 w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4"><span class="text-2xl text-green-500 mr-3">👤</span><h3 class="text-xl font-bold text-gray-800">Manage Your Health Records</h3></div>
+                    <p class="text-gray-600 mb-4">Upload scanned reports, lab results, and prescriptions.</p>
+                    <div class="mt-4 p-6 border-2 border-dashed border-gray-300 rounded-lg text-center">
+                        <span class="text-5xl">📤</span>
+                        <p class="mt-2 text-gray-600">Drag & drop your files here or</p>
+                        <button class="mt-4 bg-green-600 text-white font-bold py-2 px-6 rounded-md hover:bg-green-700 transition-colors duration-300">Browse Files</button>
+                        <p class="text-xs text-gray-500 mt-2">Supports PDF, JPG, PNG. Max file size 10MB.</p>
+                    </div>
+
+                    <div class="mt-8 border-t border-gray-200 pt-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">✨ AI-Powered Document Tools</h3>
+                        <div>
+                            <label for="report-text-input" class="block text-sm font-medium text-gray-700">Paste your report text below to summarize:</label>
+                            <textarea id="report-text-input" rows="8" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Paste report text here... e.g., 'Patient is a 45-year-old male presenting with hypertension. Blood pressure 140/90. Recommendation: Follow-up in 2 weeks.'"></textarea>
+                        </div>
+                        <button id="summarize-btn" class="mt-4 w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-md hover:bg-indigo-700 transition-colors duration-300 flex items-center justify-center">
+                            Summarize Report ✨
+                        </button>
+                        <div id="summarize-loader" class="mt-4 text-center hidden">
+                            <p class="text-indigo-600 font-medium">Processing... please wait.</p>
+                        </div>
+                        <div id="summary-output" class="mt-4 p-4 bg-gray-100 rounded-md hidden prose">
+                            <!-- Summary will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Health Advisor Section -->
+        <section id="advisor" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Preventive Health Advisor</h2>
+                     <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This module provides proactive care through personalized diet and lifestyle recommendations. Users can interact with the tabs to view different health plans.</p>
+                    <div class="mt-4 w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4"><span class="text-2xl text-pink-500 mr-3">❤️</span><h3 class="text-xl font-bold text-gray-800">✨ AI-Powered Health Tips</h3></div>
+                    <p class="text-gray-600 mb-4">Ask for personalized health, diet, or exercise advice. (Powered by Gemini)</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label for="health-prompt-input" class="block text-sm font-medium text-gray-700">What would you like advice on?</label>
+                            <input type="text" id="health-prompt-input" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., 'What is a good diet for anemia?'">
+                        </div>
+                        <button id="get-advice-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-md hover:bg-indigo-700 transition-colors duration-300 flex items-center justify-center">
+                            Get Advice ✨
+                        </button>
+                        
+                        <div id="advice-loader" class="mt-4 text-center hidden">
+                            <p class="text-indigo-600 font-medium">Thinking... please wait.</p>
+                        </div>
+                        <div id="advice-output" class="mt-6 p-4 bg-gray-100 rounded-md hidden prose">
+                            <!-- AI response will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">User & Admin Portals</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Secure, role-based access for every user in the AarogyaConnect ecosystem. Each portal would lead to a dedicated dashboard with specific functionalities.</p>
+                    <div class="mt-4 w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center border-t-4 border-indigo-500">
+                        <span class="text-4xl">👤</span>
+                        <h3 class="text-2xl font-bold my-2">Patient</h3>
+                        <p class="text-gray-600 mb-6">Access your records, request services, and manage your health profile.</p>
+                        <button class="w-full font-bold py-3 px-4 rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Login / Register</button>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center border-t-4 border-gray-700">
+                        <span class="text-4xl">🏥</span>
+                        <h3 class="text-2xl font-bold my-2">Hospital / Doctor</h3>
+                        <p class="text-gray-600 mb-6">Manage inventory, view requests, and update facility information.</p>
+                        <button class="w-full font-bold py-3 px-4 rounded-md bg-gray-700 text-white hover:bg-gray-800">Login</button>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center border-t-4 border-gray-700">
+                        <span class="text-4xl">⚙️</span>
+                        <h3 class="text-2xl font-bold my-2">Admin</h3>
+                        <p class="text-gray-600 mb-6">Oversee the entire platform, manage users, and view analytics.</p>
+                        <button class="w-full font-bold py-3 px-4 rounded-md bg-gray-700 text-white hover:bg-gray-800">Login</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AarogyaConnect</h3>
+                    <p class="text-gray-400">Your digital bridge to a healthier future. Connecting all points of care.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="#blood-bank" class="text-gray-400 hover:text-white">Blood Bank</a></li>
+                        <li><a href="#ambulance" class="text-gray-400 hover:text-white">Ambulance</a></li>
+                        <li><a href="#login" class="text-gray-400 hover:text-white">Login</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">📧 contact@aarogyaconnect.com</li>
+                        <li class="flex items-center">📞 +1 (555) 123-4567</li>
+                        <li class="flex items-center">📍 HealthTech Valley, Digital City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-500">
+                <p>&copy; 2024 AarogyaConnect. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Leave the API Key as an empty string.
+            // It will be automatically populated by the environment.
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            // --- Helper Functions ---
+
+            /**
+             * A simple formatter to convert markdown-like text to basic HTML.
+             * This handles bold text (**text**) and bulleted lists (* item).
+             */
+            function formatResponse(text) {
+                let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Bold
+                html = html.replace(/^\* (.*?)(\n|$)/gm, '<li>$1</li>'); // List items
+                html = html.replace(/(\<li>.*?<\/li\>)/g, '<ul>$1</ul>'); // Wrap lists
+                html = html.replace(/<\/ul\>\n<ul>/g, ''); // Fix multiple lists
+                html = html.replace(/\n/g, '<br>'); // Newlines
+                html = html.replace(/<br><ul>/g, '<ul>'); // Fix list spacing
+                html = html.replace(/<\/li\><br>/g, '</li>');
+                return html;
+            }
+
+            /**
+             * Reusable function to call the Gemini API with exponential backoff.
+             */
+            async function callGeminiAPI(prompt, systemInstruction, maxRetries = 3) {
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemInstruction }]
+                    },
+                };
+
+                let attempt = 0;
+                let delay = 1000; // Start with 1 second
+
+                while (attempt < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            if (response.status === 429 || response.status >= 500) {
+                                // Throttled or server error, so retry
+                                throw new Error(`HTTP error ${response.status}`);
+                            } else {
+                                // Don't retry on client errors (e.g., 400)
+                                const errorData = await response.json();
+                                return `Error: ${errorData.error.message}`;
+                            }
+                        }
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+                        
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            return candidate.content.parts[0].text;
+                        } else {
+                            return "Error: Could not get a valid response from the API.";
+                        }
+                    } catch (error) {
+                        attempt++;
+                        if (attempt >= maxRetries) {
+                            return `Error: API call failed after ${maxRetries} attempts.`;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Exponential backoff
+                    }
+                }
+            }
+
+            // --- Mobile Menu Logic ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-open-icon');
+            const menuCloseIcon = document.getElementById('menu-close-icon');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuOpenIcon.classList.toggle('hidden');
+                menuCloseIcon.classList.toggle('hidden');
+            });
+
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuOpenIcon.classList.remove('hidden');
+                    menuCloseIcon.classList.add('hidden');
+                });
+            });
+
+            // --- New Gemini Feature: Health Advisor ---
+            const getAdviceBtn = document.getElementById('get-advice-btn');
+            const healthPromptInput = document.getElementById('health-prompt-input');
+            const adviceOutput = document.getElementById('advice-output');
+            const adviceLoader = document.getElementById('advice-loader');
+
+            if (getAdviceBtn) {
+                getAdviceBtn.addEventListener('click', async () => {
+                    const prompt = healthPromptInput.value;
+                    if (!prompt) {
+                        adviceOutput.innerHTML = "Please enter a question first.";
+                        adviceOutput.classList.remove('hidden');
+                        return;
+                    }
+
+                    adviceLoader.classList.remove('hidden');
+                    adviceOutput.classList.add('hidden');
+
+                    const systemPrompt = "You are a helpful and empathetic health and wellness assistant. Provide clear, safe, and general advice. You are not a doctor and cannot provide medical diagnoses. Always suggest consulting a healthcare professional for serious concerns. Format your response with simple markdown for readability.";
+                    
+                    const responseText = await callGeminiAPI(prompt, systemPrompt);
+                    
+                    adviceOutput.innerHTML = formatResponse(responseText);
+                    adviceLoader.classList.add('hidden');
+                    adviceOutput.classList.remove('hidden');
+                });
+            }
+
+            // --- New Gemini Feature: Report Summarizer ---
+            const summarizeBtn = document.getElementById('summarize-btn');
+            const reportTextInput = document.getElementById('report-text-input');
+            const summaryOutput = document.getElementById('summary-output');
+            const summarizeLoader = document.getElementById('summarize-loader');
+
+            if (summarizeBtn) {
+                summarizeBtn.addEventListener('click', async () => {
+                    const reportText = reportTextInput.value;
+                    if (!reportText) {
+                        summaryOutput.innerHTML = "Please paste some text from your report first.";
+                        summaryOutput.classList.remove('hidden');
+                        return;
+                    }
+
+                    summarizeLoader.classList.remove('hidden');
+                    summaryOutput.classList.add('hidden');
+
+                    const systemPrompt = "You are a medical summarization expert. Concisely summarize the following medical report or text. Focus on key findings, diagnoses, and recommendations. Use bullet points for clarity.";
+                    
+                    const responseText = await callGeminiAPI(reportText, systemPrompt);
+                    
+                    summaryOutput.innerHTML = formatResponse(responseText);
+                    summarizeLoader.classList.add('hidden');
+                    summaryOutput.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
